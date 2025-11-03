@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semestre 3 | ProMan U</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 🔸 Estilo adicional para la galería */
+    .gallery-container {
+      width: 80%;
+      max-width: 900px;
+      margin: 40px auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .gallery-container img {
+      width: 100%;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .gallery-container img.active {
+      display: block;
+      animation: fadeIn 0.7s;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .gallery-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 10px 15px;
+      border-radius: 50%;
+      transition: background 0.3s;
+    }
+
+    .gallery-btn:hover {
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .prev-btn { left: -60px; }
+    .next-btn { right: -60px; }
+
+    .titulo-seccion {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 2rem;
+      color: #ff6600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔹 Menú -->
+  <nav class="navbar">
+    <div class="logo">ProMan U</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="#uml">Diagramas UML</a></li>
+      <li><a href="#mockups">Mockups</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🔹 Header -->
+  <header>
+    <h1>Semestre 3</h1>
+    <p>Etapa de diseño avanzado: diagramas UML y mockups de la plataforma</p>
+  </header>
+
+  <!-- 🔹 Sección Diagramas UML -->
+  <section id="uml">
+    <h2 class="titulo-seccion">Diagramas UML</h2>
+    <div class="gallery-container">
+      <button class="gallery-btn prev-btn" onclick="changeImage(-1)">&#10094;</button>
+
+      <img src="img/diagramacasodeuso.png" alt="Diagrama de Casos de Uso" class="active">
+      <img src="img/diagramadeestado.png" alt="Diagrama de Estado">
+      <img src="img/diagrama-actividades.png" alt="Diagrama de Actividades">
+
+      <button class="gallery-btn next-btn" onclick="changeImage(1)">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- 🔹 Sección Mockups -->
+  <section id="mockups">
+    <h2 class="titulo-seccion">Mockups del Sistema</h2>
+    <div class="gallery-container">
+      <!-- Reemplaza las rutas por las imágenes de tus mockups -->
+      <button class="gallery-btn prev-btn" onclick="changeMockup(-1)">&#10094;</button>
+
+      <img src="img/mockup1.png" alt="Pantalla principal" class="active">
+      <img src="img/mockup2.png" alt="Pantalla de registro de proyectos">
+      <img src="img/mockup3.png" alt="Vista de reportes">
+
+      <button class="gallery-btn next-btn" onclick="changeMockup(1)">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- 🔹 Footer -->
+  <footer>
+    <p>©️ 2025 Project Management University | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // 🔸 Galería de Diagramas UML
+    let currentImage = 0;
+    const images = document.querySelectorAll("#uml .gallery-container img");
+
+    function changeImage(direction) {
+      images[currentImage].classList.remove("active");
+      currentImage = (currentImage + direction + images.length) % images.length;
+      images[currentImage].classList.add("active");
+    }
+
+    // 🔸 Galería de Mockups
+    let currentMockup = 0;
+    const mockups = document.querySelectorAll("#mockups .gallery-container img");
+
+    function changeMockup(direction) {
+      mockups[currentMockup].classList.remove("active");
+      currentMockup = (currentMockup + direction + mockups.length) % mockups.length;
+      mockups[currentMockup].classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
