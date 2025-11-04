@@ -212,3 +212,32 @@ footer {
 .texto-seccion strong {
   color: #ff8000;
 }
+
+.speech-section {
+  text-align: center;
+  padding: 80px 20px;
+  background-color: #0b0b0b;
+  color: #fff;
+}
+
+.speech-section h2 {
+  font-size: 2rem;
+  color: #ff6600;
+  margin-bottom: 30px;
+}
+
+.video-container {
+  position: relative;
+  width: 80%;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.video-container iframe {
+  width: 100%;
+  height: 480px;
+  border: none;
+}
