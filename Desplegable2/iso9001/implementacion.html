@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Implementación - ISO 9001</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>ISO 9001 · Implementación</h1>
+
+    <p id="infoMsg" style="color:#fff;"></p>
+
+    <div id="downloadArea" style="margin-top:1rem;">
+      <button id="btnDownloadDocs">Descargar documentos (Drive)</button>
+    </div>
+
+    <hr style="margin:1rem 0; border-color:#333;">
+
+    <h3>Subir documento implementado (Queda listo para Auditoría)</h3>
+    <form id="uploadForm">
+      <input type="file" id="fileInput" required />
+      <button type="submit">Cargar documento</button>
+    </form>
+
+    <div id="registro" style="margin-top:1rem;"></div>
+
+    <div style="margin-top:1rem;">
+      <a href="auditoria.html">Ir a Estado de Auditoría</a> · <a href="../index.html">Volver al inicio</a>
+    </div>
+  </main>
+
+<script>
+  // Auth check
+  const cur = JSON.parse(localStorage.getItem('currentUser'));
+  if (!cur) { alert('Debes iniciar sesión.'); location.href = '../index.html'; }
+
+  const infoMsg = document.getElementById('infoMsg');
+  const btnDownloadDocs = document.getElementById('btnDownloadDocs');
+  const driveFolder = 'https://drive.google.com/drive/folders/1d2AXA8215YzyH4iQBLb0qJ6HUuMe447v';
+  const videoWatchedKey = 'videoWatched_iso9001_' + cur.user;
+
+  // Solo permitir descarga y subida si video visto (para usuario) o si es auditor
+  if (cur.role === 'auditor' || localStorage.getItem(videoWatchedKey)) {
+    btnDownloadDocs.disabled = false;
+    document.getElementById('uploadForm').classList.remove('hidden');
+    infoMsg.innerText = 'Documentos listos para descargar y subir.';
+  } else {
+    btnDownloadDocs.disabled = true;
+    infoMsg.innerText = 'Debes ver primero el video en Capacitación para poder descargar y subir documentos.';
+    document.getElementById('uploadForm').classList.add('hidden');
+  }
+
+  btnDownloadDocs.addEventListener('click', () => window.open(driveFolder, '_blank'));
+
+  // Subida de archivo: se almacena en localStorage en base64 (simulado)
+  const uploadForm = document.getElementById('uploadForm');
+  const fileInput = document.getElementById('fileInput');
+  const registro = document.getElementById('registro');
+
+  // Mostrar lista si ya hay documentos subidos por ESTE USUARIO
+  function renderRegistro() {
+    const arr = JSON.parse(localStorage.getItem('uploadedDocs_iso9001') || '[]');
+    const userDocs = arr.filter(d => d.uploader === cur.user); // Solo documentos del usuario logeado
+
+    if (!userDocs.length) {
+      registro.innerHTML = '<p>No has subido documentos implementados aún.</p>';
+      return;
+    }
+    
+    let html = '<h3>Mis documentos cargados:</h3><ul>';
+    const audits = JSON.parse(localStorage.getItem('auditRecords_iso9001')||'[]');
+    
+    userDocs.forEach((d) => {
+      // Buscar estado de auditoría
+      const rec = audits.find(r => r.docName === d.name && r.dateUploaded === d.date && r.uploader === d.uploader);
+      let statusHtml = rec ? `<strong style="color:${rec.status === 'cumple' ? '#0f0' : '#f93'};">[${rec.status.toUpperCase()}]</strong>` : '<strong style="color:#ddd;">[Pendiente de Auditoría]</strong>';
+
+      html += `<li>${statusHtml} <strong>${d.name}</strong> - Subido el ${d.date}</li>`;
+    });
+    html += '</ul>';
+    registro.innerHTML = html;
+  }
+
+  renderRegistro();
+
+  uploadForm.onsubmit = (e) => {
+    e.preventDefault();
+    const f = fileInput.files[0];
+    if (!f) return alert('Selecciona un archivo.');
+
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const base64 = ev.target.result;
+      const arr = JSON.parse(localStorage.getItem('uploadedDocs_iso9001') || '[]');
+      const fecha = new Date().toLocaleString(); // Incluye fecha y hora
+      arr.push({ name: f.name, date: fecha, uploader: cur.user, data: base64 });
+      localStorage.setItem('uploadedDocs_iso9001', JSON.stringify(arr));
+      alert(`Archivo '${f.name}' cargado y registrado. Ahora está en Implementación y será visible en Auditoría.`);
+      fileInput.value = '';
+      renderRegistro();
+    };
+    reader.readAsDataURL(f);
+  };
+</script>
+</body>
+</html>

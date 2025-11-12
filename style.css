@@ -1,5 +1,10 @@
 /* 🎨 Reset básico */
-* {margin: 0; padding: 0; box-sizing: border-box;}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
   font-family: 'Poppins', sans-serif;
   background: #0f0f0f;
@@ -11,41 +16,45 @@ body {
 /* 🔹 Navbar */
 .navbar {
   position: fixed;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 15px 10%;
-  background: rgba(0,0,0,0.8);
+  background: rgba(0, 0, 0, 0.8);
   backdrop-filter: blur(8px);
   z-index: 1000;
 }
+
 .navbar .logo {
   font-size: 1.5rem;
   font-weight: 600;
   color: #ff8000;
 }
+
 .nav-links {
   list-style: none;
   display: flex;
   gap: 20px;
 }
+
 .nav-links a {
   text-decoration: none;
   color: #fff;
   font-weight: 500;
   transition: color 0.3s ease;
 }
+
 .nav-links a:hover {
-  color:  #ff8000;
+  color: #ff8000;
 }
 
 /* 🔹 Header */
 header {
   height: 100vh;
-  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
-              url('img/backgraund.jpg') center/cover no-repeat;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('img/backgraund.jpg') center/cover no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -54,10 +63,12 @@ header {
   padding: 0 10%;
   animation: fadeIn 2s ease;
 }
+
 header h1 {
   font-size: 3rem;
   margin-bottom: 1rem;
 }
+
 header p {
   font-size: 1.2rem;
   max-width: 700px;
@@ -66,11 +77,13 @@ header p {
 /* 🔹 Secciones */
 section {
   padding: 80px 10%;
-  opacity: 0;
-  transform: translateY(50px);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
+
 .titulo-seccion {
-  text-align: center; 
+  text-align: center;
   font-size: 2rem;
   margin-bottom: 50px;
   color: #ff8000;
@@ -82,22 +95,27 @@ section {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 30px;
 }
+
 .card {
   background: #1a1a1a;
   padding: 20px;
   border-radius: 15px;
   text-align: center;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
   transition: transform 0.3s ease;
 }
-.card:hover { transform: scale(1.05); }
+
+.card:hover {
+  transform: scale(1.05);
+}
+
 .card img {
   width: 150px;
   height: 150px;
   border-radius: 50%;
   margin-bottom: 15px;
   object-fit: cover;
-  border: 3px solid  #ff8000;
+  border: 3px solid #ff8000;
 }
 
 /* 🔹 Avances */
@@ -106,18 +124,24 @@ section {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 30px;
 }
+
 .proyecto {
   position: relative;
   overflow: hidden;
   border-radius: 15px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
 }
+
 .proyecto img {
   width: 100%;
   display: block;
   transition: transform 0.5s ease;
 }
-.proyecto:hover img { transform: scale(1.1); }
+
+.proyecto:hover img {
+  transform: scale(1.1);
+}
+
 .proyecto h3 {
   position: absolute;
   bottom: 20px;
@@ -128,10 +152,10 @@ section {
   border-radius: 10px;
 }
 
-/*  Objetivos Específicos */
+/* Objetivos Específicos */
 .objetivos-especificos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 30px;
   justify-items: center;
 }
@@ -141,10 +165,10 @@ section {
   padding: 25px;
   border-radius: 15px;
   text-align: center;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
   transition: transform 0.3s ease;
   width: 100%;
-  max-width: 300px; 
+  max-width: 300px;
   min-height: 250px;
 }
 
@@ -168,7 +192,7 @@ section {
   border: 3px solid #ff8000;
 }
 
-/*  Footer */
+/* Footer */
 footer {
   text-align: center;
   padding: 30px;
@@ -178,8 +202,13 @@ footer {
 
 /* Animación */
 @keyframes fadeIn {
-  from {opacity: 0;}
-  to {opacity: 1;}
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* Ajuste para que los avances sean enlaces clickeables */
@@ -202,13 +231,14 @@ footer {
   background: #1a1a1a;
   padding: 30px;
   border-radius: 15px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
   max-width: 900px;
   margin: 0 auto 50px auto;
   font-size: 1rem;
   text-align: justify;
   line-height: 1.8;
 }
+
 .texto-seccion strong {
   color: #ff8000;
 }
@@ -240,4 +270,188 @@ footer {
   width: 100%;
   height: 480px;
   border: none;
+}
+
+/* ==== Estilos para Semestre 5 ==== */
+
+.section {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.section h2 {
+  color: #ff8000;
+  margin-bottom: 25px;
+  font-size: 2em;
+}
+
+/* ---- Tarjetas con efecto sombra ---- */
+.card {
+  width: 80%;
+  margin: 0 auto 50px auto;
+  background: #111;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(255, 128, 0, 0.2);
+  padding: 30px;
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(255, 128, 0, 0.5);
+}
+
+.card p {
+  color: #ccc;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* ---- Botones animados ---- */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: #ff8000;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: transparent;
+  color: #ff8000;
+  border: 2px solid #ff8000;
+  box-shadow: 0 0 15px rgba(255, 128, 0, 0.6);
+}
+
+/* ---- Menú de navegación ---- */
+.menu {
+  background: #111;
+  text-align: center;
+  padding: 15px 0;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu ul li {
+  display: inline-block;
+  margin: 0 20px;
+}
+
+.menu ul li a {
+  text-decoration: none;
+  color: #ff8000;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.menu ul li a:hover {
+  color: #fff;
+}
+
+/* ---- Encabezado (igual al de los otros semestres) ---- */
+/* ---- Encabezado ---- */
+.header {
+  position: relative;
+  height: 400px;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/img/backgraund.jpg') center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.header .text h1 {
+  font-size: 3em;
+  color: #fff;
+}
+
+.header .text p {
+  font-size: 1.2em;
+  color: #ddd;
+}
+
+/* ---- Pie de página ---- */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #111;
+  color: #ccc;
+  font-size: 0.9em;
+}
+
+/* ---- Logo con enlace ---- */
+.logo a {
+  color: #ff8000;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.logo a:hover {
+  color: #fff;
+}
+
+/* ==== Sección Scrum Corporativa ==== */
+.scrum-evidencia {
+  background: #1a1a1a;
+  border-left: 5px solid #ff8000;
+  border-radius: 12px;
+  padding: 30px;
+  color: #ddd;
+  text-align: left;
+}
+
+.scrum-evidencia h3 {
+  color: #ff8000;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.scrum-evidencia ul {
+  margin-left: 20px;
+  line-height: 1.6;
+}
+
+.scrum-evidencia li {
+  margin-bottom: 8px;
+}
+
+.scrum-evidencia strong {
+  color: #fff;
+}
+
+.pdf-container {
+  margin-top: 20px;
+  border: 2px solid #ff6600;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn-descarga {
+  display: inline-block;
+  background-color: #ff6600;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.btn-descarga:hover {
+  background-color: #e65c00;
 }

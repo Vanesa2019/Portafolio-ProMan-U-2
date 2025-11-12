@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Capacitación - ISO 9001</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>ISO 9001 · Capacitación</h1>
+    <p>Reproductor: mira el video para habilitar la descarga de documentos (solo rol Usuario).</p>
+
+    <div style="text-align:center; margin: 40px auto;">
+      <div id="player"></div>
+    </div>
+
+    <div style="margin-top:1rem;">
+      <button id="btnDescargar" disabled>Ver documentos (Drive)</button>
+    </div>
+
+    <div style="margin-top:1rem;">
+      <button id="btnIrImplementacion">Ir a Implementación</button>
+    </div>
+
+    <div style="margin-top:0.8rem;">
+      <a href="../index.html">Volver al inicio</a>
+    </div>
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    // Auth check
+    const cur = JSON.parse(localStorage.getItem('currentUser'));
+    if (!cur) { 
+      alert('Debes iniciar sesión primero.');
+      location.href = '../index.html';
+    }
+
+    const btnDesc = document.getElementById('btnDescargar');
+    const btnIr = document.getElementById('btnIrImplementacion');
+    // Enlace de ejemplo para el Drive. Reemplaza con tu enlace real.
+    const driveFolder = 'https://drive.google.com/drive/folders/1d2AXA8215YzyH4iQBLb0qJ6HUuMe447v'; 
+    const videoId = 'j3xjYLc-l2Q'; // Video sobre ISO 9001
+
+    const videoWatchedKey = 'videoWatched_iso9001_' + cur.user;
+
+    // Habilitar botón si ya había visto el video antes o si es auditor
+    if (cur.role === 'auditor' || localStorage.getItem(videoWatchedKey)) {
+      btnDesc.disabled = false;
+    } else {
+        // Si es usuario y no lo ha visto, muestra mensaje
+        document.getElementById('player').innerHTML = '<p style="color:#f93;">Cargando video. Recuerda verlo completo para habilitar la descarga.</p>';
+    }
+
+    // YouTube API: crear reproductor
+    let player;
+    window.onYouTubeIframeAPIReady = function() {
+      // Solo cargar el player si el usuario no es auditor Y no ha visto el video
+      if (cur.role === 'usuario' && !localStorage.getItem(videoWatchedKey)) {
+        player = new YT.Player('player', {
+          height: '250',
+          width: '100%',
+          videoId: videoId,
+          events: {
+            'onStateChange': onPlayerStateChange
+          }
+        });
+      } else if (cur.role === 'auditor') {
+         document.getElementById('player').innerHTML = `<p style="color:#0f0;">Acceso a documentos habilitado por rol 'Auditor'.</p>`;
+      }
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.ENDED) {
+        localStorage.setItem(videoWatchedKey, 'true'); // Registro por usuario
+        btnDesc.disabled = false;
+        alert('Has terminado de ver el video. Ya puedes acceder a los documentos.');
+      }
+    }
+
+    // Descargar documentos
+    btnDesc.addEventListener('click', () => {
+      if (cur.role === 'auditor' || localStorage.getItem(videoWatchedKey)) {
+        window.open(driveFolder, '_blank');
+      } else {
+        alert('Debes ver el video completo para poder descargar los documentos.');
+      }
+    });
+
+    // Ir a Implementación
+    btnIr.addEventListener('click', () => location.href = 'implementacion.html');
+  </script>
+</body>
+</html>

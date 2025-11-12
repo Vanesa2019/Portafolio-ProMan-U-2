@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProMan U - Gestión ISO</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div id="user-info" style="display:none;">
+  <span id="user-name"></span>
+  <button id="logout-btn">Cerrar sesión</button>
+</div>
+  <main class="container">
+    <section id="auth-section">
+      <h1>ProMan U | Gestión ISO</h1>
+
+      <form id="register-form" class="auth-form hidden">
+        <h2>Registrar usuario</h2>
+        <label>Usuario:
+          <input type="text" id="reg-usuario" required>
+        </label>
+        <label>Contraseña:
+          <input type="password" id="reg-password" required>
+        </label>
+        <label>Rol:
+          <select id="reg-role" required>
+            <option value="">Selecciona un rol</option>
+            <option value="usuario">Usuario</option>
+            <option value="auditor">Auditor</option>
+          </select>
+        </label>
+        <button type="submit">Registrar</button>
+        <p>¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión</a></p>
+      </form>
+
+      <form id="login-form" class="auth-form">
+        <h2>Iniciar sesión</h2>
+        <label>Usuario:
+          <input type="text" id="login-usuario" required>
+        </label>
+        <label>Contraseña:
+          <input type="password" id="login-password" required>
+        </label>
+        <button type="submit">Entrar</button>
+        <p>¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a></p>
+        <div id="login-error"></div>
+      </form>
+    </section>
+
+    <section id="main-content" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Selecciona la norma ISO</h2>
+      </div>
+
+      <div class="iso-btns">
+        <button id="btn-iso9001">ISO 9001</button>
+        <button id="btn-iso27001">ISO 27001</button>
+      </div>
+
+      <div class="iso-options hidden" id="iso9001-user-options">
+        <h3>ISO 9001 · Usuario</h3>
+        <button onclick="location.href='iso9001/capacitacion.html'">Capacitación</button>
+        <button onclick="location.href='iso9001/implementacion.html'">Implementación</button>
+        <button onclick="location.href='iso9001/auditoria.html'">Auditoría</button>
+      </div>
+      <div class="iso-options hidden" id="iso27001-user-options">
+        <h3>ISO 27001 · Usuario</h3>
+        <button onclick="location.href='iso27001/capacitacion.html'">Capacitación</button>
+        <button onclick="location.href='iso27001/implementacion.html'">Implementación</button>
+        <button onclick="location.href='iso27001/auditoria.html'">Auditoría</button>
+      </div>
+      
+      <div class="iso-options hidden" id="iso9001-auditor-options">
+        <h3>ISO 9001 · Auditor</h3>
+        <button onclick="window.open('https://drive.google.com/drive/folders/1d2AXA8215YzyH4iQBLb0qJ6HUuMe447v', '_blank')" style="background-color:#007bff;">Ver Documentos (Drive)</button>
+        <button onclick="location.href='iso9001/auditar.html'">Auditar Documentos</button>
+        <button id="export-iso9001" style="background-color:#555;">Exportar Auditorías a CSV</button>
+      </div>
+      <div class="iso-options hidden" id="iso27001-auditor-options">
+        <h3>ISO 27001 · Auditor</h3>
+        <button onclick="window.open('https://drive.google.com/drive/folders/1d2AXA8215YzyH4iQBLb0qJ6HUuMe447v', '_blank')" style="background-color:#007bff;">Ver Documentos (Drive)</button>
+        <button onclick="location.href='iso27001/auditar.html'">Auditar Documentos</button>
+        <button id="export-iso27001" style="background-color:#555;">Exportar Auditorías a CSV</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

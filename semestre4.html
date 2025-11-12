@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semestre 4 | ProMan U</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* --- Tarjetas de proyectos --- */
+    .proyectos-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin: 60px auto;
+      max-width: 1200px;
+    }
+
+    .proyecto-card {
+      background: linear-gradient(145deg, #1b1b1b, #111);
+      border-radius: 15px;
+      width: 320px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proyecto-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(255, 128, 0, 0.4);
+    }
+
+    .proyecto-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .proyecto-card h3 {
+      color: #ff8000;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .proyecto-card p {
+      color: #ccc;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .botones {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .botones a {
+      background-color: #ff8000;
+      color: #000;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .botones a:hover {
+      background-color: #ffa64d;
+    }
+
+    /* --- Galería de encriptación --- */
+    .gallery-container {
+      width: 80%;
+      max-width: 900px;
+      margin: 50px auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .gallery-container img {
+      width: 100%;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .gallery-container img.active {
+      display: block;
+      animation: fadeIn 0.7s;
+    }
+
+    .gallery-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 10px 15px;
+      border-radius: 50%;
+      transition: background 0.3s;
+    }
+
+    .gallery-btn:hover {
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .prev-btn {
+      left: -60px;
+    }
+
+    .next-btn {
+      right: -60px;
+    }
+
+    /* --- Animación al hacer scroll --- */
+    section {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🔹 Navbar -->
+  <nav class="navbar">
+    <div class="logo"><a href="index.html">ProMan U</div>
+    <ul class="nav-links">
+      <li><a href="semestre4.html">Inicio</a></li>
+      <li><a href="#hv">HV en HTML</a></li>
+      <li><a href="#animaciones">Animaciones 2D</a></li>
+      <li><a href="#encriptacion">Encriptación</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🔹 Header -->
+  <header>
+    <h1>Semestre 4</h1>
+    <p>Explorando la creatividad, el diseño digital y la seguridad informática</p>
+  </header>
+
+  <!-- 🔹 HV en HTML -->
+  <section id="hv">
+    <h2 class="titulo-seccion">HOJA DE VIDA EN HTML</h2>
+    <div class="proyectos-container">
+
+      <!-- 🔸 HV Vanesa -->
+      <div class="proyecto-card">
+        <img src="img/Integrante2.jpg" alt="Hoja de vida Vanesa Puello">
+        <h3>Vanesa Puello</h3>
+        <p>Hoja de vida digital en HTML y CSS, mostrando mis habilidades y formación profesional.</p>
+        <div class="botones">
+          <a href="https://github.com/Vanesa2019/CV_VanesaP.git" target="_blank">Repositorio GitHub</a>
+          <a href="https://vanesa2019.github.io/CV_VanesaP/" target="_blank">Ver Sitio</a>
+        </div>
+      </div>
+
+      <!-- 🔸 HV Integrante 2 -->
+      <div class="proyecto-card">
+        <img src="img/integrante1.png" alt="Hoja de vida Integrante 2">
+        <h3>Integrante 2</h3>
+        <p>Presentación profesional en formato web con diseño limpio y enfoque en la experiencia del usuario.</p>
+        <div class="botones">
+          <a href="#" target="_blank">Repositorio GitHub</a>
+          <a href="#" target="_blank">Ver Sitio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Animaciones 2D -->
+  <section id="animaciones">
+    <h2 class="titulo-seccion">ANIMACIONES 2D</h2>
+    <div class="proyectos-container">
+      <div class="proyecto-card">
+        <img src="img/animacion-burbujas.png" alt="Animación 2D de burbujas">
+        <h3>Animación de Burbujas</h3>
+        <p>Una animación interactiva creada con HTML, CSS y JavaScript, mostrando creatividad visual.</p>
+        <div class="botones">
+          <a href="https://github.com/Vanesa2019/animacion-burbujitas-Vanesa" target="_blank">Ver Código</a>
+          <a href="https://vanesa2019.github.io/animacion-burbujitas-Vanesa/" target="_blank">Ver Sitio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Encriptación -->
+  <section id="encriptacion">
+    <h2 class="titulo-seccion">ENCRIPTACIÓN</h2>
+    <div class="gallery-container">
+      <button class="gallery-btn prev-btn" onclick="changeImage(-1)">&#10094;</button>
+
+      <img src="img/encriptacion1.jpeg" alt="Simulación de Encriptación 1" class="active">
+      <img src="img/encriptacion2.jpeg" alt="Simulación de Encriptación 2">
+
+      <button class="gallery-btn next-btn" onclick="changeImage(1)">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- 🔹 Footer -->
+  <footer>
+    <p>©️ 2025 Project Management University | Todos los derechos reservados</p>
+  </footer>
+
+  <!-- 🔸 Script animación scroll + galería -->
+  <script>
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          sec.classList.add("visible");
+        }
+      });
+    });
+
+    // Galería de Encriptación
+    let currentImage = 0;
+    const images = document.querySelectorAll("#encriptacion .gallery-container img");
+
+    function changeImage(direction) {
+      images[currentImage].classList.remove("active");
+      currentImage = (currentImage + direction + images.length) % images.length;
+      images[currentImage].classList.add("active");
+    }
+  </script>
+</body>
+</html>

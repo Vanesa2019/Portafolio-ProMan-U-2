@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Estado Auditoría - ISO 27001</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>ISO 27001 · Estado de Auditoría</h1>
+    <p>Revisa el estado de tus documentos cargados una vez que el auditor haya completado el checklist.</p>
+
+    <div id="docsList"></div>
+
+    <div style="margin-top:1rem;">
+      <a href="../index.html">Volver al inicio</a>
+    </div>
+  </main>
+
+<script>
+  // Auth check
+  const cur = JSON.parse(localStorage.getItem('currentUser'));
+  if (!cur || cur.role !== 'usuario') { 
+      alert('Esta sección es solo para el rol Usuario.');
+      location.href = '../index.html'; 
+  }
+
+  const docsList = document.getElementById('docsList');
+
+  // Cargar documentos subidos por este usuario
+  function renderDocs() {
+    const allDocs = JSON.parse(localStorage.getItem('uploadedDocs_iso9001') || '[]');
+    const userDocs = allDocs.filter(d => d.uploader === cur.user);
+    
+    if (!userDocs.length) {
+      docsList.innerHTML = '<p>No has subido documentos aún para auditar. Ve a Implementación para subir uno.</p>';
+      return;
+    }
+
+    const audits = JSON.parse(localStorage.getItem('auditRecords_iso9001') || '[]');
+    let html = '';
+    
+    userDocs.forEach((d) => {
+      const rec = audits.find(r => r.docName === d.name && r.dateUploaded === d.date && r.uploader === d.uploader);
+      let statusText = 'Aún no auditado';
+      let statusColor = '#ddd';
+      
+      if (rec) {
+        statusText = `${rec.status.toUpperCase()} por ${rec.auditor} el ${rec.dateAudit}`;
+        if (rec.status === 'cumple') {
+            statusColor = '#0f0';
+        } else if (rec.status === 'incompleto') {
+            statusColor = '#f93';
+        } else { // No cumple
+            statusColor = '#ff6b6b';
+        }
+      }
+
+      html += `<div style="margin-bottom:1.2rem; padding:0.8rem; background:#0f1113; border-radius:8px;">
+        <div>
+          <strong>Documento: ${d.name}</strong><br>
+          <small>Subido el ${d.date}</small>
+        </div>
+        <div style="margin-top:0.8rem; padding-top:0.5rem; border-top:1px solid #333;">
+          <strong>Estado Auditoría:</strong> <span style="color:${statusColor};">${statusText}</span><br>
+          ${rec && rec.notes ? `<small>Notas del Auditor: ${rec.notes}</small>` : ''}
+        </div>
+        <a href="${d.data}" download="${d.name}"><button style="margin-top:0.8rem;">Descargar Archivo Cargado</button></a>
+      </div>`;
+    });
+
+    docsList.innerHTML = html;
+  }
+
+  renderDocs();
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Auditar - ISO 9001</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>ISO 9001 · Auditar Documentos</h1>
+
+    <div id="docsList"></div>
+    
+    <div id="checklist-modal" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:1001; padding:20px; overflow-y:auto;">
+        <h2 style="color:#ff7b00;" id="doc-to-audit-name"></h2>
+        <form id="auditChecklistForm">
+            <input type="hidden" id="doc-index-hidden">
+            <h3 style="margin-top:1rem;">Checklist ISO 9001:2015</h3>
+            <div id="checklist-content">
+                </div>
+            
+            <hr style="margin:1rem 0; border-color:#555;">
+            
+            <h3>Resultado de la Auditoría</h3>
+            <div style="margin-bottom:1rem; display:flex; gap:15px;">
+                <label><input type="radio" name="final_status" value="cumple" required> Cumple</label>
+                <label><input type="radio" name="final_status" value="no cumple"> No Cumple</label>
+                <label><input type="radio" name="final_status" value="incompleto"> Incompleto</label>
+            </div>
+            <label>Notas finales del Auditor:</label>
+            <textarea id="audit-notes" style="width:100%; padding:0.6rem; border-radius:6px; background:#111; color:#fff; border:1px solid #333; height:100px;"></textarea>
+
+            <button type="submit" style="margin-top:1rem;">Registrar Auditoría Final</button>
+            <button type="button" onclick="document.getElementById('checklist-modal').classList.add('hidden')" style="background-color:#555; margin-top:0.5rem;">Cerrar sin guardar</button>
+        </form>
+    </div>
+
+    <div style="margin-top:1rem;">
+      <a href="../index.html">Volver al inicio</a>
+    </div>
+  </main>
+
+<script>
+  // Auth check
+  const cur = JSON.parse(localStorage.getItem('currentUser'));
+  if (!cur || cur.role !== 'auditor') { 
+      alert('Esta sección es solo para el rol Auditor.');
+      location.href = '../index.html'; 
+  }
+
+  const docsList = document.getElementById('docsList');
+  const checklistContent = document.getElementById('checklist-content');
+  const auditChecklistForm = document.getElementById('auditChecklistForm');
+
+  // Checklist completo ISO 9001
+  const CHECKLIST_9001 = [
+    "4. Contexto de la organización",
+    "4.1 Comprensión de la organización y su contexto",
+    "4.2 Comprensión de las necesidades y expectativas de las partes interesadas",
+    "4.3 Determinación del alcance del sistema de gestión de la calidad",
+    "4.4 Sistema de gestión de la calidad y sus procesos",
+    "5. Liderazgo",
+    "5.1 Liderazgo y compromiso",
+    "5.1.1 Liderazgo y compromiso con el sistema de gestión de la calidad",
+    "5.1.2 Enfoque al cliente",
+    "5.2 Política de calidad",
+    "5.2.1 Establecimiento de la política de calidad",
+    "5.2.2 Comunicación de la política de calidad",
+    "5.3 Roles, responsabilidades y autoridades en la organización",
+    "6. Planificación",
+    "6.1 Acciones para abordar riesgos y oportunidades",
+    "6.2 Objetivos de la calidad y planificación para lograrlos",
+    "6.3 Planificación de los cambios",
+    "7. Apoyo",
+    "7.1 Recursos",
+    "7.1.1 Generalidades",
+    "7.1.2 Personas",
+    "7.1.3 Infraestructura",
+    "7.1.4 Ambiente para la operación de los procesos",
+    "7.1.5 Recursos de seguimiento y medición",
+    "7.1.6 Conocimientos de la organización",
+    "7.2 Competencia",
+    "7.3 Toma de conciencia",
+    "7.4 Comunicación",
+    "7.5 Información documentada",
+    "8. Operación",
+    "8.1 Planificación y control operacional",
+    "8.2 Requisitos para los productos y servicios",
+    "8.3 Diseño y desarrollo de productos y servicios",
+    "8.4 Control de los procesos, productos y servicios suministrados externamente",
+    "8.5 Producción y provisión del servicio",
+    "8.6 Liberación de los productos y servicios",
+    "8.7 Control de las salidas no conformes",
+    "9. Evaluación del desempeño",
+    "9.1 Seguimiento, medición, análisis y evaluación",
+    "9.1.2 Satisfacción del cliente",
+    "9.2 Auditoría interna",
+    "9.3 Revisión por la dirección",
+    "10. Mejora",
+    "10.1 Generalidades",
+    "10.2 No conformidad y acción correctiva",
+    "10.3 Mejora continua"
+  ];
+
+  // Renderizar el checklist para la ventana modal
+  function renderChecklist(checklistData) {
+      let html = '';
+      checklistData.forEach((item, index) => {
+          html += `<div style="margin-bottom:0.8rem; padding:0.6rem; border-left:4px solid #ff7b00; background:#1a1a1a;">
+              <strong>${item}</strong><br>
+              <div style="display:flex; gap:10px; margin-top:5px;">
+                <label><input type="radio" name="check-${index}" value="ok" required> OK</label>
+                <label><input type="radio" name="check-${index}" value="no-ok"> NO OK</label>
+                <label><input type="radio" name="check-${index}" value="na"> N/A</label>
+              </div>
+              <input type="text" name="note-${index}" placeholder="Notas específicas para este punto (Opcional)" style="width:100%; margin-top:0.4rem;">
+          </div>`;
+      });
+      checklistContent.innerHTML = html;
+  }
+  
+  // Cargar documentos subidos por cualquier usuario
+  function renderDocs() {
+    const arr = JSON.parse(localStorage.getItem('uploadedDocs_iso9001') || '[]');
+    const audits = JSON.parse(localStorage.getItem('auditRecords_iso9001') || '[]');
+    
+    if (!arr.length) {
+      docsList.innerHTML = '<p>No hay documentos subidos por usuarios para auditar aún.</p>';
+      return;
+    }
+
+    let html = '<h3>Documentos pendientes y auditados:</h3>';
+    arr.forEach((d, idx) => {
+      const rec = audits.find(r => r.docName === d.name && r.dateUploaded === d.date && r.uploader === d.uploader);
+      let statusText = rec ? `Estado: <span style="color:${rec.status === 'cumple' ? '#0f0' : '#ff6b6b'};">${rec.status.toUpperCase()}</span> (${rec.dateAudit})` : 'PENDIENTE DE AUDITORÍA';
+
+      html += `<div style="margin-bottom:1.2rem; padding:0.8rem; background:#0f1113; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>${d.name}</strong> (Subido por ${d.uploader})<br>
+          <small>El ${d.date}</small><br>
+          <small>${statusText}</small>
+        </div>
+        <div>
+          <a href="${d.data}" download="${d.name}"><button style="background-color:#2a5298; margin-right:0.5rem;">Descargar</button></a>
+          <button onclick="startAudit(${idx})" ${rec ? 'style="background-color:#555;"' : ''}>${rec ? 'Re-Auditar' : 'Auditar'}</button>
+        </div>
+      </div>`;
+    });
+
+    docsList.innerHTML = html;
+  }
+  
+  window.startAudit = (docIndex) => {
+      const docs = JSON.parse(localStorage.getItem('uploadedDocs_iso9001') || '[]');
+      const doc = docs[docIndex];
+      
+      document.getElementById('doc-to-audit-name').innerText = `Auditoría para: ${doc.name} (Usuario: ${doc.uploader})`;
+      document.getElementById('doc-index-hidden').value = docIndex;
+      
+      renderChecklist(CHECKLIST_9001);
+      document.getElementById('audit-notes').value = '';
+      document.querySelectorAll('input[name="final_status"]').forEach(r => r.checked = false);
+      document.getElementById('checklist-modal').classList.remove('hidden');
+  }
+
+  auditChecklistForm.onsubmit = (e) => {
+      e.preventDefault();
+      
+      const idx = parseInt(document.getElementById('doc-index-hidden').value, 10);
+      const docs = JSON.parse(localStorage.getItem('uploadedDocs_iso9001') || '[]');
+      const doc = docs[idx];
+      
+      const finalStatus = document.querySelector('input[name="final_status"]:checked').value;
+      const notes = document.getElementById('audit-notes').value.trim();
+      const fechaAudit = new Date().toLocaleString();
+      
+      // Registrar solo el estado final en el registro de auditorías
+      const audits = JSON.parse(localStorage.getItem('auditRecords_iso9001') || '[]');
+      
+      // Eliminar registro previo si existe (para re-auditoría)
+      const prevAuditIndex = audits.findIndex(r => r.docName === doc.name && r.dateUploaded === doc.date && r.uploader === doc.uploader);
+      if(prevAuditIndex > -1) {
+          audits.splice(prevAuditIndex, 1);
+      }
+
+      audits.push({
+          docName: doc.name,
+          dateUploaded: doc.date,
+          uploader: doc.uploader,
+          auditor: cur.user,
+          status: finalStatus,
+          dateAudit: fechaAudit,
+          notes: notes,
+          // Se podría agregar 'checklistDetail: form.serialize()' si fuera necesario guardar la info detallada del checklist
+      });
+      
+      localStorage.setItem('auditRecords_iso9001', JSON.stringify(audits));
+      alert(`Auditoría de ${doc.name} registrada como: ${finalStatus.toUpperCase()}.`);
+      
+      document.getElementById('checklist-modal').classList.add('hidden');
+      renderDocs();
+  };
+
+  renderDocs();
+</script>
+</body>
+</html>

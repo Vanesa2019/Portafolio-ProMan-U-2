@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semestre 5 - Portafolio Académico</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* --- Ajustes específicos de Semestre 5 --- */
+    .section {
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .section h2 {
+      color: #ff8000;
+      margin-bottom: 25px;
+      font-size: 2em;
+    }
+
+    .card {
+      width: 80%;
+      margin: 0 auto 50px auto;
+      background: #111;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 128, 0, 0.2);
+      padding: 30px;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(255, 128, 0, 0.5);
+    }
+
+    .card p {
+      color: #ccc;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: #ff8000;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: #ff8000;
+      border: 2px solid #ff8000;
+      box-shadow: 0 0 15px rgba(255, 128, 0, 0.6);
+    }
+
+    /* menú navegación */
+    .menu {
+      background: #111;
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    .menu ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu ul li {
+      display: inline-block;
+      margin: 0 20px;
+    }
+
+    .menu ul li a {
+      text-decoration: none;
+      color: #ff8000;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .menu ul li a:hover {
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      color: #ccc;
+      font-size: 0.9em;
+    }
+
+    /* Vista previa del PDF */
+    .pdf-viewer {
+      margin-top: 25px;
+      border: 2px solid #ff8000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .pdf-viewer iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Encabezado -->
+  <header class="header">
+    <div class="text">
+      <h1>Semestre 5</h1>
+      <p>Desarrollo de herramientas, APIs y visualización de datos.</p>
+    </div>
+  </header>
+
+  <!-- Menú de navegación -->
+  <nav class="navbar">
+    <div class="logo"><a href="index.html">ProMan U</a></div>
+    <ul class="nav-links">
+      <li><a href="semestre5.html">Inicio</a></li>
+      <li><a href="#api">API REST</a></li>
+      <li><a href="#iso">Herramienta ISO</a></li>
+      <li><a href="#scrum">Metodología Scrum</a></li>
+      <li><a href="#dashboard">Dashboard Power BI</a></li>
+    </ul>
+  </nav>
+
+  <!-- Contenedor principal -->
+  <main>
+
+    <!-- Sección API REST -->
+    <section id="api" class="section">
+      <h2>API REST</h2>
+      <div class="card">
+        <p>
+          Implementación de una API REST que permite la comunicación entre el cliente y el servidor mediante peticiones HTTP. 
+          Se trabajó con estructuras JSON para el intercambio de datos y se aplicaron principios de autenticación y manejo de errores.
+        </p>
+        <div class="buttons">
+          <a href="https://github.com/tuusuario/tu-repo-api" class="btn" target="_blank">Ver repositorio</a>
+          <a href="https://tuusuario.github.io/tu-repo-api" class="btn" target="_blank">Ver sitio web</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Herramienta ISO -->
+    <section id="iso" class="section">
+      <h2>Herramienta ISO</h2>
+      <div class="card">
+        <p>
+          Aplicación desplegable desarrollada en Visual Studio Code utilizando HTML, CSS y JavaScript. 
+          Permite interactuar con los diferentes apartados del estándar ISO mediante una interfaz dinámica.
+        </p>
+        <div class="buttons">
+          <a href="Desplegable2/index.html" class="btn" target="_blank">Gestión ISO</a>
+          <a href="https://github.com/Vanesa2019/Desplegable.git" class="btn" target="_blank">Ver repositorio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🟧 Sección Metodología Scrum -->
+    <section id="scrum" class="section">
+      <h2>Aplicación de la Metodología Scrum en ProMan U</h2>
+      <div class="card scrum-evidencia">
+        <p>
+          Durante el desarrollo del proyecto <strong>Project Management University (ProMan U)</strong>, se implementó la 
+          metodología ágil <strong>Scrum</strong> con el fin de optimizar los procesos de planeación, ejecución y seguimiento. 
+          El equipo estuvo conformado por <strong>Vanesa Puello (Product Owner)</strong> y <strong>Andrés Contreras (Developer Principal)</strong>.
+        </p>
+
+        <h3>Sprint Backlog Simulado</h3>
+        <ul>
+          <li><strong>Sprint 1:</strong> Diseño de interfaz y estructura base del sistema.</li>
+          <li><strong>Sprint 2:</strong> Desarrollo de módulos de autenticación y registro de proyectos.</li>
+          <li><strong>Sprint 3:</strong> Integración del repositorio GitHub y despliegue web.</li>
+        </ul>
+
+        <h3>Herramientas Utilizadas</h3>
+        <ul>
+          <li>GitHub – Control de versiones y colaboración.</li>
+          <li>Trello – Seguimiento del progreso y tareas del Sprint.</li>
+          <li>Visual Studio Code – Entorno de desarrollo.</li>
+        </ul>
+
+        <p>
+          Gracias a la implementación de Scrum, se logró una mejor organización del trabajo, entregas iterativas de valor y una comunicación continua entre los integrantes del equipo, fortaleciendo el aprendizaje y la gestión ágil dentro del entorno académico.
+        </p>
+
+        <!-- 📄 Vista previa del PDF -->
+        <div class="pdf-viewer">
+          <iframe src="docs/Scrum ProMan U.pdf"></iframe>
+        </div>
+
+        <!-- Botón de descarga -->
+        <div class="buttons">
+          <a href="docs/Scrum ProMan U.pdf" class="btn" download>Descargar PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- === Sección: Versionador Git === -->
+    <section id="versionador-git" class="section">
+      <h2>📂 Evidencia de Uso del Versionador Git</h2>
+
+      <p>
+        Durante el desarrollo del proyecto se utilizó <strong>Git</strong> como sistema de control de versiones
+        y <strong>GitHub</strong> como repositorio remoto. Se realizaron commits frecuentes con mensajes
+        descriptivos, se gestionaron ramas para las diferentes funcionalidades y se efectuaron fusiones
+        (merges) para integrar los cambios al branch principal.
+      </p>
+
+      <h3>🔸 Capturas de Evidencia</h3>
+      <ul>
+        <li>Inicialización del repositorio (<code>git init</code>)</li>
+        <li>Uso de ramas (<code>git branch</code>, <code>git checkout -b</code>)</li>
+        <li>Historial de commits (<code>git log --oneline</code>)</li>
+        <li>Uso de <code>git push</code> y <code>git pull</code></li>
+        <li>Fusión de ramas (Pull Request / <code>git merge</code>)</li>
+      </ul>
+
+      <div class="gallery">
+        <img src="imagenes/git-init.png" alt="Evidencia de git init">
+        <img src="imagenes/git-commits.png" alt="Historial de commits en GitHub">
+        <img src="imagenes/git-merge.png" alt="Fusión de ramas">
+      </div>
+
+      <p>
+        <strong>Repositorio del proyecto:</strong><br>
+        <a href="https://github.com/Vanesa2019/Desplegable" target="_blank">
+          https://github.com/Vanesa2019/Desplegable
+        </a>
+      </p>
+    </section>
+
+    <!-- Sección Power BI -->
+    <section id="dashboard" class="section">
+      <h2>Visualización de Datos: Dashboard en Power BI</h2>
+      <div class="card">
+        <p>
+          Creación de un dashboard interactivo en Power BI para la interpretación de indicadores clave de desempeño (KPIs). 
+          Se integraron fuentes de datos externas y se diseñaron visualizaciones que facilitan la toma de decisiones estratégicas.
+        </p>
+        <div class="buttons">
+          <a href="docs/Taller 5.pbix" class="btn" download>Descargar documento</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer>
+    <p>© 2025 Portafolio Académico - Semestre 5</p>
+  </footer>
+</body>
+</html>

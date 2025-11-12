@@ -1,0 +1,108 @@
+/* === Estilo base === */
+* { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+  margin: 0;
+  background-color: #0d0d0d;
+  color: #ffffff;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* === Contenedor central === */
+.container {
+  background-color: #141414;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(255, 123, 0, 0.12);
+  width: 420px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+/* === Títulos === */
+h1 { color: #ff7b00; font-size: 1.6rem; margin-bottom: 1rem; text-align:center; }
+h2 { color: #ffffff; margin: 0; }
+h3 { color: #ff7b00; margin-top: 1.5rem; }
+
+/* === Formularios === */
+.auth-form { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 0.8rem; }
+label { color: #e0e0e0; font-weight: 500; font-size: 0.95rem; display:block; }
+input, select, textarea { /* Añadido textarea */
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background-color: #0f1113;
+  color: #fff;
+  outline: none;
+  font-size: 0.95rem;
+}
+input:focus, select:focus, textarea:focus { border-color: #ff7b00; }
+
+/* === Botones === */
+button {
+  background-color: #ff7b00;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+button:hover { background-color: #ffa31a; }
+button:disabled { background-color: #555; cursor: not-allowed; } /* Estilo para botones deshabilitados */
+
+/* === Links === */
+a { color: #ff7b00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* === Ocultos === */
+.hidden { display: none !important; }
+
+/* === Botones ISO === */
+.iso-btns, .iso-options { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+
+/* === Mensajes === */
+#login-error { color: #ff6b6b; margin-top: 0.5rem; }
+
+/* --- User info arriba a la derecha --- */
+#user-info {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+}
+
+#user-name {
+  color: white; 
+  font-weight: 600;
+}
+
+#logout-btn {
+  background: #ff7b00;
+  color: #0f172a;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+#logout-btn:hover {
+  background: #ffa31a;
+  transform: translateY(-1px);
+}

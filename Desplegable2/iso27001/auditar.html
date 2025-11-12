@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Auditar - ISO 27001</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>ISO 27001 · Auditar Documentos</h1>
+
+    <div id="docsList"></div>
+    
+    <div id="checklist-modal" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:1001; padding:20px; overflow-y:auto;">
+        <h2 style="color:#ff7b00;" id="doc-to-audit-name"></h2>
+        <form id="auditChecklistForm">
+            <input type="hidden" id="doc-index-hidden">
+            <h3 style="margin-top:1rem;">Checklist ISO 27001:2022 - Controles</h3>
+            <div id="checklist-content">
+                </div>
+            
+            <hr style="margin:1rem 0; border-color:#555;">
+            
+            <h3>Resultado de la Auditoría</h3>
+            <div style="margin-bottom:1rem; display:flex; gap:15px;">
+                <label><input type="radio" name="final_status" value="cumple" required> Cumple</label>
+                <label><input type="radio" name="final_status" value="no cumple"> No Cumple</label>
+                <label><input type="radio" name="final_status" value="incompleto"> Incompleto</label>
+            </div>
+            <label>Notas finales del Auditor:</label>
+            <textarea id="audit-notes" style="width:100%; padding:0.6rem; border-radius:6px; background:#111; color:#fff; border:1px solid #333; height:100px;"></textarea>
+
+            <button type="submit" style="margin-top:1rem;">Registrar Auditoría Final</button>
+            <button type="button" onclick="document.getElementById('checklist-modal').classList.add('hidden')" style="background-color:#555; margin-top:0.5rem;">Cerrar sin guardar</button>
+        </form>
+    </div>
+
+    <div style="margin-top:1rem;">
+      <a href="../index.html">Volver al inicio</a>
+    </div>
+  </main>
+
+<script>
+  // Auth check
+  const cur = JSON.parse(localStorage.getItem('currentUser'));
+  if (!cur || cur.role !== 'auditor') { 
+      alert('Esta sección es solo para el rol Auditor.');
+      location.href = '../index.html'; 
+  }
+
+  const docsList = document.getElementById('docsList');
+  const checklistContent = document.getElementById('checklist-content');
+  const auditChecklistForm = document.getElementById('auditChecklistForm');
+
+  // Checklist completo ISO 27001 (basado en ISO/IEC 27002:2022)
+  const CHECKLIST_27001 = [
+    "A.5 Controles organizativos",
+    "A.5.1 Políticas para la seguridad de la información",
+    "A.5.2 Roles y responsabilidades en seguridad",
+    "A.5.3 Segregación de funciones",
+    "A.5.4 Contacto con autoridades",
+    "A.5.5 Contacto con grupos de interés especial",
+    "A.5.6 Seguridad de la información en la gestión de proyectos",
+    "A.5.7 Inventario de información y otros activos",
+    "A.5.8 Propiedad de los activos",
+    "A.5.9 Uso aceptable de los activos",
+    "A.5.10 Devolución de activos",
+    "A.5.11 Clasificación de la información",
+    "A.5.12 Etiquetado de la información",
+    "A.5.13 Manejo de activos removibles",
+    "A.5.14 Eliminación de información",
+    "A.5.15 Control de acceso",
+    "A.5.16 Identidades y credenciales de acceso",
+    "A.5.17 Derechos de acceso",
+    "A.5.18 Revisión de derechos de acceso",
+    "A.5.19 Eliminación o ajuste de derechos de acceso",
+    "A.5.20 Seguridad en la contratación",
+    "A.5.21 Responsabilidades posteriores al empleo",
+    "A.5.22 Concienciación, educación y formación en seguridad",
+    "A.5.23 Disciplina en seguridad de la información",
+    "A.5.24 Responsabilidades en la cadena de suministro",
+    "A.5.25 Seguridad de la información para proveedores TIC",
+    "A.5.26 Gestión de incidentes de seguridad de la información",
+    "A.5.27 Notificación de eventos de seguridad",
+    "A.5.28 Evaluación y decisión sobre eventos de seguridad",
+    "A.5.29 Respuesta ante incidentes de seguridad",
+    "A.5.30 Lecciones aprendidas de incidentes",
+    "A.5.31 Continuidad de seguridad de la información",
+    "A.5.32 Planificación de continuidad",
+    "A.5.33 Pruebas de continuidad",
+    "A.5.34 Revisión y actualización de la continuidad",
+    "A.5.35 Cumplimiento con requisitos legales y contractuales",
+    "A.5.36 Protección de registros",
+    "A.5.37 Privacidad y protección de información personal",
+    "A.6 Controles de personas",
+    "A.6.1 Proyección de responsabilidades de seguridad",
+    "A.6.2 Screening de personal",
+    "A.6.3 Términos y condiciones de empleo",
+    "A.6.4 Capacitación y concienciación",
+    "A.6.5 Gestión de disciplina",
+    "A.6.6 Terminación o cambio de empleo",
+    "A.6.7 Responsabilidades de los usuarios",
+    "A.6.8 Uso de dispositivos personales",
+    "A.7 Controles físicos",
+    "A.7.1 Seguridad física perimetral",
+    "A.7.2 Seguridad en oficinas, salas e instalaciones",
+    "A.7.3 Control físico de acceso",
+    "A.7.4 Protección contra amenazas físicas y ambientales",
+    "A.7.5 Seguridad del equipo",
+    "A.7.6 Eliminación segura o reutilización del equipo",
+    "A.7.7 Áreas seguras de trabajo",
+    "A.7.8 Vigilancia física",
+    "A.7.9 Protección de cables",
+    "A.7.10 Mantenimiento del equipo",
+    "A.7.11 Retiro de activos",
+    "A.7.12 Control de acceso físico temporal",
+    "A.7.13 Supervisión del entorno",
+    "A.7.14 Protección contra desastres naturales",
+    "A.8 Controles tecnológicos",
+    "A.8.1 Seguridad de la información en redes",
+    "A.8.2 Configuración segura de sistemas",
+    "A.8.3 Gestión de vulnerabilidades técnicas",
+    "A.8.4 Protección contra malware",
+    "A.8.5 Copias de seguridad",
+    "A.8.6 Registro y monitoreo",
+    "A.8.7 Sincronización de relojes",
+    "A.8.8 Seguridad de software de aplicación",
+    "A.8.9 Control de cambios",
+    "A.8.10 Seguridad en el desarrollo de software",
+    "A.8.11 Pruebas de seguridad",
+    "A.8.12 Gestión de la identidad y autenticación",
+    "A.8.13 Seguridad de la información en servicios en la nube",
+    "A.8.14 Protección de datos en tránsito",
+    "A.8.15 Protección de datos en reposo",
+    "A.8.16 Separación de entornos",
+    "A.8.17 Seguridad en redes inalámbricas",
+    "A.8.18 Seguridad en dispositivos móviles",
+    "A.8.19 Eliminación de información sensible",
+    "A.8.20 Monitoreo del uso de recursos TIC",
+    "A.8.21 Controles criptográficos",
+    "A.8.22 Gestión de claves criptográficas",
+    "A.8.23 Seguridad en interfaces de API",
+    "A.8.24 Integridad del software",
+    "A.8.25 Seguridad en servicios de terceros",
+    "A.8.26 Respaldo ante fallos tecnológicos",
+    "A.8.27 Restauración de servicios",
+    "A.8.28 Protección contra código malicioso",
+    "A.8.29 Aislamiento de redes",
+    "A.8.30 Seguridad de la información en IoT",
+    "A.8.31 Seguridad en sistemas industriales",
+    "A.8.32 Detección de incidentes",
+    "A.8.33 Respuesta automatizada a incidentes",
+    "A.8.34 Registro forense",
+    "A.8.35 Seguridad de la información en sistemas nuevos o modificados."
+  ];
+
+  // Renderizar el checklist para la ventana modal
+  function renderChecklist(checklistData) {
+      let html = '';
+      checklistData.forEach((item, index) => {
+          html += `<div style="margin-bottom:0.8rem; padding:0.6rem; border-left:4px solid #ff7b00; background:#1a1a1a;">
+              <strong>${item}</strong><br>
+              <div style="display:flex; gap:10px; margin-top:5px;">
+                <label><input type="radio" name="check-${index}" value="ok" required> OK</label>
+                <label><input type="radio" name="check-${index}" value="no-ok"> NO OK</label>
+                <label><input type="radio" name="check-${index}" value="na"> N/A</label>
+              </div>
+              <input type="text" name="note-${index}" placeholder="Notas específicas para este punto (Opcional)" style="width:100%; margin-top:0.4rem;">
+          </div>`;
+      });
+      checklistContent.innerHTML = html;
+  }
+  
+  // Cargar documentos subidos por cualquier usuario
+  function renderDocs() {
+    const arr = JSON.parse(localStorage.getItem('uploadedDocs_iso27001') || '[]');
+    const audits = JSON.parse(localStorage.getItem('auditRecords_iso27001') || '[]');
+    
+    if (!arr.length) {
+      docsList.innerHTML = '<p>No hay documentos subidos por usuarios para auditar aún.</p>';
+      return;
+    }
+
+    let html = '<h3>Documentos pendientes y auditados:</h3>';
+    arr.forEach((d, idx) => {
+      const rec = audits.find(r => r.docName === d.name && r.dateUploaded === d.date && r.uploader === d.uploader);
+      let statusText = rec ? `Estado: <span style="color:${rec.status === 'cumple' ? '#0f0' : '#ff6b6b'};">${rec.status.toUpperCase()}</span> (${rec.dateAudit})` : 'PENDIENTE DE AUDITORÍA';
+
+      html += `<div style="margin-bottom:1.2rem; padding:0.8rem; background:#0f1113; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>${d.name}</strong> (Subido por ${d.uploader})<br>
+          <small>El ${d.date}</small><br>
+          <small>${statusText}</small>
+        </div>
+        <div>
+          <a href="${d.data}" download="${d.name}"><button style="background-color:#2a5298; margin-right:0.5rem;">Descargar</button></a>
+          <button onclick="startAudit(${idx})" ${rec ? 'style="background-color:#555;"' : ''}>${rec ? 'Re-Auditar' : 'Auditar'}</button>
+        </div>
+      </div>`;
+    });
+
+    docsList.innerHTML = html;
+  }
+  
+  window.startAudit = (docIndex) => {
+      const docs = JSON.parse(localStorage.getItem('uploadedDocs_iso27001') || '[]');
+      const doc = docs[docIndex];
+      
+      document.getElementById('doc-to-audit-name').innerText = `Auditoría para: ${doc.name} (Usuario: ${doc.uploader})`;
+      document.getElementById('doc-index-hidden').value = docIndex;
+      
+      renderChecklist(CHECKLIST_27001);
+      document.getElementById('audit-notes').value = '';
+      document.querySelectorAll('input[name="final_status"]').forEach(r => r.checked = false);
+      document.getElementById('checklist-modal').classList.remove('hidden');
+  }
+
+  auditChecklistForm.onsubmit = (e) => {
+      e.preventDefault();
+      
+      const idx = parseInt(document.getElementById('doc-index-hidden').value, 10);
+      const docs = JSON.parse(localStorage.getItem('uploadedDocs_iso27001') || '[]');
+      const doc = docs[idx];
+      
+      const finalStatus = document.querySelector('input[name="final_status"]:checked').value;
+      const notes = document.getElementById('audit-notes').value.trim();
+      const fechaAudit = new Date().toLocaleString();
+      
+      // Registrar solo el estado final en el registro de auditorías
+      const audits = JSON.parse(localStorage.getItem('auditRecords_iso27001') || '[]');
+      
+      // Eliminar registro previo si existe (para re-auditoría)
+      const prevAuditIndex = audits.findIndex(r => r.docName === doc.name && r.dateUploaded === doc.date && r.uploader === doc.uploader);
+      if(prevAuditIndex > -1) {
+          audits.splice(prevAuditIndex, 1);
+      }
+
+      audits.push({
+          docName: doc.name,
+          dateUploaded: doc.date,
+          uploader: cur.user,
+          auditor: cur.user,
+          status: finalStatus,
+          dateAudit: fechaAudit,
+          notes: notes,
+          // Se podría agregar 'checklistDetail: form.serialize()' si fuera necesario guardar la info detallada del checklist
+      });
+      
+      localStorage.setItem('auditRecords_iso27001', JSON.stringify(audits));
+      alert(`Auditoría de ${doc.name} registrada como: ${finalStatus.toUpperCase()}.`);
+      
+      document.getElementById('checklist-modal').classList.add('hidden');
+      renderDocs();
+  };
+
+  renderDocs();
+</script>
+</body>
+</html>
