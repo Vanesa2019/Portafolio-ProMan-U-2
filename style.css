@@ -455,3 +455,87 @@ footer {
 .btn-descarga:hover {
   background-color: #e65c00;
 }
+
+/* === Secciones Generales === */
+.section {
+  margin: 40px auto;
+  padding: 30px;
+  max-width: 1000px;
+  background-color: #141414;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(255, 123, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(255, 123, 0, 0.4);
+}
+
+.section h2 {
+  color: #ff7b00;
+  margin-bottom: 15px;
+}
+
+.section h3 {
+  color: #ffa64d;
+  margin-top: 25px;
+}
+
+/* === Galería de imágenes === */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.gallery img {
+  width: 300px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* === Botón de GitHub === */
+.git-button {
+  display: inline-block;
+  background-color: #ff7b00;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: 10px;
+}
+
+.git-button:hover {
+  background-color: #e66b00;
+  transform: translateY(-3px);
+}
+
+/* === Enlaces generales === */
+a {
+  color: #ff7b00;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* === Footer === */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #0d0d0d;
+  color: #bbb;
+  font-size: 0.9rem;
+  border-top: 1px solid #222;
+}
